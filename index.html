@@ -132,8 +132,8 @@ function clone(o){return JSON.parse(JSON.stringify(o));}
 var GROUPS=['Pectoraux','Dos','Épaules','Biceps','Triceps','Quadriceps','Ischios','Fessiers','Mollets','Abdos','Cardio'];
 var EXRAW=[
 ['bench','Développé couché (barre)',0],['db_bench','Développé couché haltères',0],['incline_bench','Développé incliné barre',0],['incline_db','Développé incliné haltères',0],['decline','Développé décliné',0],['fly','Écarté haltères',0],['cable_fly','Écarté poulie (vis-à-vis)',0],['pec_deck','Pec deck',0],['dips','Dips',0],['pushup','Pompes',0],['chest_press','Chest press machine',0],
-['pullup','Tractions',1],['lat_pull','Tirage vertical',1],['row','Rowing barre',1],['db_row','Rowing haltère',1],['cable_row','Tirage horizontal poulie',1],['tbar','Rowing T-bar',1],['deadlift','Soulevé de terre',1],['pullover','Pullover poulie',1],['shrug','Shrugs',1],['hyperext','Extensions lombaires',1],
-['ohp','Développé militaire',2],['db_press','Développé haltères assis',2],['lat_raise','Élévations latérales',2],['front_raise','Élévations frontales',2],['rear_delt','Oiseau (arrière d’épaule)',2],['face_pull','Face pull',2],['arnold','Arnold press',2],['upright','Rowing menton',2],
+['pullup','Tractions',1],['lat_pull','Tirage vertical',1],['row','Rowing barre',1],['db_row','Rowing haltère',1],['cable_row','Tirage horizontal poulie',1],['tbar','Rowing T-bar',1],['deadlift','Soulevé de terre',1],['pullover','Pullover poulie',1],['shrug','Shrugs haltères (trapèzes)',1],['hyperext','Extensions lombaires',1],
+['ohp','Développé militaire',2],['db_press','Développé haltères assis',2],['lat_raise','Élévations latérales',2],['front_raise','Élévations frontales',2],['rear_delt','Oiseau (arrière d’épaule)',2],['face_pull','Face pull',2],['arnold','Arnold press',2],['upright','Rowing menton (poulie)',2],
 ['curl','Curl barre',3],['db_curl','Curl haltères',3],['hammer','Curl marteau',3],['preacher','Curl pupitre',3],['cable_curl','Curl poulie',3],['incline_curl','Curl incliné',3],
 ['pushdown','Extensions triceps poulie',4],['skull','Barre au front',4],['oh_ext','Extension triceps au-dessus de la tête',4],['close_bench','Développé couché prise serrée',4],['kickback','Kickback triceps',4],['bench_dips','Dips sur banc',4],
 ['squat','Squat',5],['front_squat','Squat avant',5],['leg_press','Presse à cuisses',5],['leg_ext','Leg extension',5],['lunge','Fentes',5],['bulgarian','Squat bulgare',5],['hack','Hack squat',5],['goblet','Goblet squat',5],
@@ -169,7 +169,7 @@ function PRESETS(){
   P('Legs – Jambes',[['squat',4,8,150],['rdl',3,10,120],['leg_press',3,12],['leg_curl',3,12,60],['calf_stand',4,15,60]])
  ];
 }
-var SUGW={abduct:30,adduct:30,cable_crunch:25,chest_press:35,lat_pull:40,db_press:12,low_row:40,lat_raise:6,curl_machine:20,pushdown:20,leg_press:80,bulgarian:8,leg_curl:30,leg_ext:30,rear_delt:20,lat_raise_cable:5,hammer:10,tri_machine:20,incline_db:14,db_row:16,shoulder_press_m:25,face_pull:15,pec_deck:30,incline_curl:8,oh_ext:15,ab_machine:25,bench:40,db_bench:14,squat:40,rdl:40,curl:20,db_curl:10,ohp:25,row:35,cable_row:40};
+var SUGW={calf_stand:60,shrug:20,upright:20,abduct:30,adduct:30,cable_crunch:25,chest_press:35,lat_pull:40,db_press:12,low_row:40,lat_raise:6,curl_machine:20,pushdown:20,leg_press:80,bulgarian:8,leg_curl:30,leg_ext:30,rear_delt:20,lat_raise_cable:5,hammer:10,tri_machine:20,incline_db:14,db_row:16,shoulder_press_m:25,face_pull:15,pec_deck:30,incline_curl:8,oh_ext:15,ab_machine:25,bench:40,db_bench:14,squat:40,rdl:40,curl:20,db_curl:10,ohp:25,row:35,cable_row:40};
 function sugW(ex,inc){var b=SUGW[ex];if(!b)return '';var f=num(S.profile.weight||75)/75;f=Math.max(0.75,Math.min(1.3,f))*(S.profile.sex==='f'?0.65:1);return roundTo(b*f,inc||2.5)||b;}
 function fillW(){S.programs.forEach(function(p){if(!p.day)return;p.items.forEach(function(i){if(!i.bw&&(i.w===''||i.w==null)){var v=sugW(i.ex,num(i.inc)||2.5);if(v){i.w=v;i.msg='Charge de départ proposée : ajuste-la si besoin';}}});});}
 var WE_NAME='Abdos : taille fine (week-end)',WE_DESC='Sans matériel, ~25 min sur un tapis. Transverse (la « gaine » qui affine la taille), obliques et grand droit pour un ventre plat et ferme.';
@@ -193,7 +193,7 @@ function PLAN(){
    ['lat_pull',3,'8-12',120,'3-0-1',2.5,'Tunturi Dual Lat Pulldown, prise large'],
    ['db_press',3,'8-12',90,'2-0-1',2,'Banc à 90°. Repère : 14–18 kg par haltère'],
    ['low_row',3,'10-12',90,'2-1-1',2.5,'Tunturi Low row ou Row Machine, serre les omoplates 1 s'],
-   ['lat_raise',3,'12-15',60,'2-1-2',1,'Repère : 6–8 kg par haltère, coudes légèrement fléchis'],
+   ['lat_raise',4,'12-15',60,'2-1-2',1,'Repère : 6–8 kg par haltère, coudes légèrement fléchis'],
    ['curl_machine',3,'10-12',60,'3-0-1',2.5,'Machine biceps/triceps'],
    ['pushdown',3,'10-12',60,'2-1-1',2.5,'Poulie haute, coudes collés au corps'],
    ['cable_crunch',3,'10-15',60,'2-1-2',2.5,'Poulie haute avec corde, à genoux : enroule le buste vers les genoux sans tirer avec les bras']
@@ -201,24 +201,28 @@ function PLAN(){
   P('mer','Jambes + Épaules & Bras','Bas du corps lourd, puis épaules (arrière + côté) et bras.',[
    ['leg_press',4,'10-12',150,'3-0-1',5,'Pieds largeur d’épaules, ne verrouille pas les genoux'],
    ['bulgarian',3,'8-10',90,'2-0-1',2,'Par jambe, pied arrière sur un banc. 1re fois : sans charge ou 6–10 kg par haltère'],
+   ['rdl',3,'8-10',120,'3-0-1',2.5,'Barre ou 2 haltères, jambes presque tendues : pousse les fesses en arrière, dos bien droit, descends jusqu’à mi-tibia'],
    ['leg_curl',3,'10-12',90,'3-0-1',2.5,'Machine quadriceps/ischios'],
    ['leg_ext',2,'12-15',60,'2-1-1',2.5,'Même machine, contracte 1 s en haut'],
    ['rear_delt',3,'12-15',60,'2-1-2',2.5,'Tunturi Pec Fly / Rear Delt, côté arrière d’épaule'],
    ['lat_raise_cable',3,'12-15',60,'2-1-2',2.5,'Poulie basse, un bras à la fois (3 séries par bras)'],
    ['hammer',3,'10-12',60,'2-0-1',2,'Repère : 10–14 kg par haltère'],
    ['tri_machine',3,'10-12',60,'2-1-1',2.5,'Machine biceps/triceps'],
-   ['adduct',2,'12-15',60,'2-1-2',2.5,'Tunturi abducteurs/adducteurs : serre les genoux, dos contre le dossier'],
-   ['abduct',2,'12-15',60,'2-1-2',2.5,'Même machine : écarte les genoux, tiens 1 s ouvert']
+   ['calf_stand',4,'12-15',60,'2-1-1',2.5,'Sur la leg press, pointes de pieds en bas du plateau : descends les talons au maximum, pousse sur la pointe, tiens 1 s']
   ]),
   P('ven','Haut du corps B','Variantes du lundi + gros volume épaules et bras.',[
    ['incline_db',3,'8-12',120,'3-0-1',2,'Banc incliné à 30°. Repère : 16–20 kg par haltère'],
    ['db_row',3,'8-12',90,'2-1-1',2,'Par bras, genou sur le banc. Repère : 18–24 kg'],
+   ['lat_pull',3,'8-12',90,'3-0-1',2.5,'Tunturi Dual Lat Pulldown, prise serrée cette fois (mains largeur d’épaules)'],
    ['shoulder_press_m',3,'8-12',90,'2-0-1',2.5,'Banc machine multiposition, position épaules'],
+   ['upright',3,'12-15',60,'2-1-2',2.5,'Poulie basse, barre ou corde, prise largeur d’épaules : tire jusqu’au bas de la poitrine, coudes plus hauts que les mains'],
+   ['shrug',3,'10-15',60,'1-2-2',2,'Haltères le long du corps : monte les épaules vers les oreilles, tiens 2 s, redescends lentement (sans rouler les épaules)'],
    ['face_pull',3,'12-15',60,'2-1-2',2.5,'Poulie haute avec corde, tire vers le front'],
    ['pec_deck',2,'12-15',60,'2-1-2',2.5,'Tunturi Pec Fly, côté pectoraux'],
-   ['lat_raise',3,'12-15',60,'2-1-2',1,'Haltères, monte jusqu’à l’horizontale'],
+   ['lat_raise',4,'12-15',60,'2-1-2',1,'Haltères, monte jusqu’à l’horizontale'],
    ['incline_curl',3,'10-12',60,'3-0-1',2,'Banc incliné à 45°. Repère : 8–12 kg par haltère'],
    ['oh_ext',3,'10-12',60,'2-1-1',2.5,'Poulie avec corde, dos à la machine, bras au-dessus de la tête'],
+   ['calf_stand',4,'12-15',60,'2-1-1',2.5,'Sur la leg press, pointes de pieds en bas du plateau : descends les talons au maximum, pousse sur la pointe, tiens 1 s'],
    ['cable_crunch',3,'10-15',60,'2-1-2',2.5,'Poulie haute avec corde, à genoux : enroule le buste vers les genoux sans tirer avec les bras']
   ]),
   P('we',WE_NAME,WE_DESC,WE_ITEMS())
@@ -255,6 +259,14 @@ function load(){
    if((p.day==='lun'||p.day==='ven')&&!p.items.some(function(i){return i.ex==='cable_crunch';}))p.items.push(mkI('cable_crunch',3,'10-15',60,'2-1-2',2.5,'Poulie haute avec corde, à genoux : enroule le buste vers les genoux sans tirer avec les bras'));
   });
   S.upV='v3';MIGRATED=true;}
+ if(S.upV6!=='v1'){S.programs.forEach(function(p){if(p.day==='lun')p.items=p.items.filter(function(i){return i.ex!=='shrug';});});S.upV6='v1';MIGRATED=true;}
+ if(S.upV5!=='v1'){
+  var mk5=function(ex,reps,tempo,inc,hint){return {ex:ex,sets:3,reps:reps,rest:60,tempo:tempo,inc:inc,hint:hint,bw:false,w:sugW(ex,inc)||'',msg:'Charge de départ proposée : ajuste-la si besoin'};};
+  S.programs.forEach(function(p){
+   if(p.day==='lun'||p.day==='ven')p.items.forEach(function(i){if(i.ex==='lat_raise'&&num(i.sets)===3)i.sets=4;});
+   if(p.day==='ven'&&!p.items.some(function(i){return i.ex==='upright';})){var ix2=p.items.findIndex(function(i){return i.ex==='shoulder_press_m';});p.items.splice(ix2>=0?ix2+1:p.items.length,0,mk5('upright','12-15','2-1-2',2.5,'Poulie basse, barre ou corde, prise largeur d’épaules : tire jusqu’au bas de la poitrine, coudes plus hauts que les mains'));}
+  });
+  S.upV5='v1';MIGRATED=true;}
  if(S.upV4!=='v1'){
   S.programs.forEach(function(p){if(p.day!=='mer')return;
    p.items.forEach(function(i){if(i.ex==='leg_ext'&&num(i.sets)===3)i.sets=2;});
@@ -262,6 +274,15 @@ function load(){
    if(!p.items.some(function(i){return i.ex==='adduct';}))p.items.push(mk('adduct','Tunturi abducteurs/adducteurs : serre les genoux, dos contre le dossier'));
    if(!p.items.some(function(i){return i.ex==='abduct';}))p.items.push(mk('abduct','Même machine : écarte les genoux, tiens 1 s ouvert'));});
   S.upV4='v1';MIGRATED=true;}
+ if(S.upV7!=='v1'){
+  var mk7=function(ex,sets,reps,rest,tempo,inc,hint){return {ex:ex,sets:sets,reps:reps,rest:rest,tempo:tempo,inc:inc,hint:hint,bw:false,w:sugW(ex,inc)||'',msg:'Charge de départ proposée : ajuste-la si besoin'};};
+  var has=function(p,ex){return p.items.some(function(i){return i.ex===ex;});};
+  var ins=function(p,ref,it,aft){var ix=p.items.findIndex(function(i){return i.ex===ref;});p.items.splice(ix>=0?ix+(aft?1:0):p.items.length,0,it);};
+  S.programs.forEach(function(p){
+   if(p.day==='mer'){p.items=p.items.filter(function(i){return i.ex!=='adduct'&&i.ex!=='abduct';});if(!has(p,'rdl'))ins(p,'bulgarian',mk7('rdl',3,'8-10',120,'3-0-1',2.5,'Barre ou 2 haltères, jambes presque tendues : pousse les fesses en arrière, dos bien droit, descends jusqu’à mi-tibia'),true);if(!has(p,'calf_stand'))p.items.push(mk7('calf_stand',4,'12-15',60,'2-1-1',2.5,'Sur la leg press, pointes de pieds en bas du plateau : descends les talons au maximum, pousse sur la pointe, tiens 1 s'));}
+   if(p.day==='ven'){if(!has(p,'lat_pull'))ins(p,'db_row',mk7('lat_pull',3,'8-12',90,'3-0-1',2.5,'Tunturi Dual Lat Pulldown, prise serrée cette fois (mains largeur d’épaules)'),true);if(!has(p,'shrug'))ins(p,'upright',mk7('shrug',3,'10-15',60,'1-2-2',2,'Haltères le long du corps : monte les épaules vers les oreilles, tiens 2 s, redescends lentement (sans rouler les épaules)'),true);if(!has(p,'calf_stand'))ins(p,'cable_crunch',mk7('calf_stand',4,'12-15',60,'2-1-1',2.5,'Sur la leg press, pointes de pieds en bas du plateau : descends les talons au maximum, pousse sur la pointe, tiens 1 s'),false);}
+  });S.upV7='v1';MIGRATED=true;}
+ if(S.upV8!=='v1'){S.programs.forEach(function(p){if(p.day!=='ven')return;p.items.forEach(function(i){if(i.ex==='calf_stand'&&num(i.sets)===4)i.sets=3;if(['shrug','lat_raise','incline_curl','oh_ext','calf_stand'].indexOf(i.ex)>=0&&num(i.rest)===60)i.rest=45;});});S.upV8='v1';MIGRATED=true;}
  if(S.absV!=='v1'){S.programs.forEach(function(p){if(p.day==='ven')p.items=p.items.filter(function(i){return i.ex!=='ab_machine';});});var we=S.programs.find(function(p){return p.day==='we';});if(we){we.name=WE_NAME;we.desc=WE_DESC;we.items=WE_ITEMS();}else S.programs.push({id:uid(),day:'we',name:WE_NAME,desc:WE_DESC,items:WE_ITEMS()});S.absV='v1';MIGRATED=true;}
  return unsynced;
 }
@@ -607,7 +628,9 @@ function back(){var p=STACK.pop();if(p){UI.sub=p.sub;UI.ctx=p.ctx||{};}else{UI.s
 
 /* ---------- Chrono de repos ---------- */
 var REST=null,AC=null;
-function audio(){try{if(!AC){var A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
+function mixAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='ambient')navigator.audioSession.type='ambient';}catch(e){}}
+mixAudio();
+function audio(){mixAudio();try{if(!AC){var A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
 function beep(){if(!S.settings.sound)return;try{if(AC){[0,0.25,0.5].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i===2?1320:880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.3,AC.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t+0.2);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+0.22);});}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
 function startRest(sec){REST={end:Date.now()+sec*1000,total:sec};renderRest();}
 function renderRest(){var gr=document.getElementById('grest');if(gr){var ob=document.getElementById('restbar');if(ob)ob.remove();if(!REST)return;var lf=REST.end-Date.now(),fr=Math.max(0,Math.min(1,lf/(REST.total*1000)));var tt=document.getElementById('grestT');if(tt)tt.textContent=fmtClock(lf+999);var rg=document.getElementById('grestRing');if(rg)rg.setAttribute('stroke-dasharray',(2*Math.PI*52*fr).toFixed(1)+' 400');var lc=Math.ceil(lf/1000);if(lc<=3&&lc>0&&lc!==G.rc){G.rc=lc;tone(880,880,0.08);}return;}
@@ -823,15 +846,22 @@ var ANIM={
 ANIM.deadBug=T({ecc:0,hl:'c',go:'Allonge bras et jambe opposés',back:'Reviens au centre',scene:function(){return R(30,146,150,4,'#6a6e77');},A:{x:112,y:142,t:180,a1:-90,a2:-90,l1:-90,l2:0}},{a1:192,a2:192,l1:-12,l2:-12});
 ANIM.vacuum=T({ecc:0,hl:'c',timed:1,A:{fx:100,fy:150,l1:90,l2:90,t:-90,a1:118,a2:20}},{});
 var FRONT={latRaise:{ecc:0,go:'Monte les bras sur les côtés',back:'Descends lentement',A:12,B:85,tool:'db'},fly:{ecc:0,go:'Serre les bras',back:'Ouvre lentement',A:1,B:0.3,fly:1},flyRev:{ecc:0,go:'Écarte les bras',back:'Reviens lentement',A:0.25,B:1,fly:2}};
+FRONT.shrug={ecc:0,shrug:1,go:'Monte les épaules',back:'Redescends lentement',A:0,B:1};FRONT.uprow={ecc:0,uprow:1,go:'Tire, coudes hauts',back:'Redescends lentement',A:0,B:1};
 FRONT.abd={ecc:0,legs:1,go:'Écarte les genoux',back:'Reviens lentement',A:0,B:1};FRONT.add={ecc:0,legs:2,go:'Serre les genoux',back:'Ouvre lentement',A:1,B:0};
 var BIKE={ecc:0,cont:1,go:'Pédale',back:'Pédale'};
-var ANIM_OF={chest_press:'chestPress',bench:'benchPress',db_bench:'benchPress',decline:'benchPress',close_bench:'benchPress',incline_bench:'inclinePress',incline_db:'inclinePress',fly:'fly',cable_fly:'fly',pec_deck:'fly',rear_delt:'flyRev',pushup:'pushup',diamond_pushup:'pushup',pike_pushup:'pushup',dips:'dips',bench_dips:'dips',pullup:'latPull',lat_pull:'latPull',pullover:'latPull',cable_row:'row',low_row:'row',face_pull:'row',row:'bentRow',db_row:'bentRow',tbar:'bentRow',deadlift:'hinge',rdl:'hinge',good_morning:'hinge',hyperext:'hinge',back_machine:'hinge',ohp:'shoulderPress',db_press:'shoulderPress',arnold:'shoulderPress',shoulder_press_m:'shoulderPress',lat_raise:'latRaise',lat_raise_cable:'latRaise',upright:'latRaise',front_raise:'frontRaise',curl:'curl',db_curl:'curl',hammer:'curl',preacher:'curl',cable_curl:'curl',incline_curl:'curl',curl_machine:'curl',pushdown:'triPush',kickback:'triPush',tri_machine:'triPush',oh_ext:'triOver',skull:'triOver',squat:'squat',front_squat:'squat',hack:'squat',goblet:'squat',lunge:'squat',bulgarian:'squat',leg_press:'legPress',leg_ext:'legExt',leg_curl:'legCurl',seated_curl:'legCurl',hip_thrust:'hipThrust',glute_bridge:'hipThrust',glute_kick:'hipThrust',calf_stand:'calf',calf_seat:'calf',crunch:'crunch',ab_machine:'crunch',cable_crunch:'crunch',russian:'crunch',crunch_bike:'crunch',mountain:'crunch',leg_raise:'legRaise',dead_bug:'deadBug',vacuum:'vacuum',plank:'plank',side_plank:'plank',superman:'superman',shrug:'curl',abduct:'abd',adduct:'add'};
+var ANIM_OF={chest_press:'chestPress',bench:'benchPress',db_bench:'benchPress',decline:'benchPress',close_bench:'benchPress',incline_bench:'inclinePress',incline_db:'inclinePress',fly:'fly',cable_fly:'fly',pec_deck:'fly',rear_delt:'flyRev',pushup:'pushup',diamond_pushup:'pushup',pike_pushup:'pushup',dips:'dips',bench_dips:'dips',pullup:'latPull',lat_pull:'latPull',pullover:'latPull',cable_row:'row',low_row:'row',face_pull:'row',row:'bentRow',db_row:'bentRow',tbar:'bentRow',deadlift:'hinge',rdl:'hinge',good_morning:'hinge',hyperext:'hinge',back_machine:'hinge',ohp:'shoulderPress',db_press:'shoulderPress',arnold:'shoulderPress',shoulder_press_m:'shoulderPress',lat_raise:'latRaise',lat_raise_cable:'latRaise',upright:'uprow',front_raise:'frontRaise',curl:'curl',db_curl:'curl',hammer:'curl',preacher:'curl',cable_curl:'curl',incline_curl:'curl',curl_machine:'curl',pushdown:'triPush',kickback:'triPush',tri_machine:'triPush',oh_ext:'triOver',skull:'triOver',squat:'squat',front_squat:'squat',hack:'squat',goblet:'squat',lunge:'squat',bulgarian:'squat',leg_press:'legPress',leg_ext:'legExt',leg_curl:'legCurl',seated_curl:'legCurl',hip_thrust:'hipThrust',glute_bridge:'hipThrust',glute_kick:'hipThrust',calf_stand:'calf',calf_seat:'calf',crunch:'crunch',ab_machine:'crunch',cable_crunch:'crunch',russian:'crunch',crunch_bike:'crunch',mountain:'crunch',leg_raise:'legRaise',dead_bug:'deadBug',vacuum:'vacuum',plank:'plank',side_plank:'plank',superman:'superman',shrug:'shrug',abduct:'abd',adduct:'add'};
 var GROUP_ANIM={'Pectoraux':'chestPress','Dos':'row','Épaules':'shoulderPress','Biceps':'curl','Triceps':'triPush','Quadriceps':'squat','Ischios':'legCurl','Fessiers':'hipThrust','Mollets':'calf','Abdos':'crunch'};
 function animType(ex){var e=exById(ex);if(e.group==='Cardio')return 'bike';return ANIM_OF[ex]||GROUP_ANIM[e.group]||'curl';}
 function animDef(type){return ANIM[type]||FRONT[type]||(type==='bike'?BIKE:ANIM.curl);}
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
 function figFront(def,p){
  var v=lerp(def.A,def.B,p),h='',c=HL,s1=[82,40],s2=[118,40],hp1=[91,84],hp2=[109,84];
+ if(def.shrug||def.uprow){var lift=def.shrug?7*v:0,a1=[82,40-lift],a2=[118,40-lift],h1,h2,e1,e2;
+  h+=L(a1,a2,BODY,8)+L(a1,hp1,BODY,8)+L(a2,hp2,BODY,8)+L(hp1,hp2,BODY,8)+C([100,22],10,BODY);
+  h+=L(hp1,[88,117],BODY,8)+L([88,117],[87,150],BODY,8)+L(hp2,[112,117],BODY,8)+L([112,117],[113,150],BODY,8);
+  if(def.shrug){e1=[80,68-lift];e2=[120,68-lift];h1=[79,94-lift];h2=[121,94-lift];h+=L(a1,e1,c)+L(e1,h1,c)+L(a2,e2,c)+L(e2,h2,c)+tool('db',h1)+tool('db',h2);}
+  else{var y=lerp(96,52,v);h1=[93,y];h2=[107,y];e1=[lerp(88,66,v),lerp(70,38,v)];e2=[200-e1[0],e1[1]];h+=L(h1,[100,152],'#9aa0a8',2)+L(a1,e1,c)+L(e1,h1,c)+L(a2,e2,c)+L(e2,h2,c)+L([h1[0]-4,y],[h2[0]+4,y],'#8b93a1',5);}
+  return h;}
  if(def.legs){var k1=[hp1[0]-6-24*v,106],k2=[hp2[0]+6+24*v,106],f1=[k1[0]+2,148],f2=[k2[0]-2,148];
   h+=R(66,90,68,6,EQ)+L([100,96],[100,150],EQ,4)+R(90,26,20,66,'#6a6e77',3)+C([k1[0]+(def.legs===1?-7:7),106],5,'#8b93a1')+C([k2[0]+(def.legs===1?7:-7),106],5,'#8b93a1');
   h+=L(s1,s2,BODY,8)+L(s1,hp1,BODY,8)+L(s2,hp2,BODY,8)+L(hp1,hp2,BODY,8)+C([100,22],10,BODY);
@@ -881,7 +911,7 @@ var FEMALE=/(am[ée]lie|audrey|aur[ée]lie|marie|julie|denise|hortense|virginie|
 function vScore(v){var n=v.name,sc=0;if(MALE.test(n))sc+=10;if(FEMALE.test(n))sc-=10;if(/natural|neural|enhanced|am[ée]lior|premium|online/i.test(n))sc+=4;if(/fr[-_]FR/i.test(v.lang))sc+=2;return sc;}
 function pickVoice(){var vs=frVoices();if(!vs.length)return null;var want=S.settings.voiceName;if(want){for(var i=0;i<vs.length;i++)if(vs[i].name===want)return vs[i];}return vs.slice().sort(function(a,b){return vScore(b)-vScore(a);})[0];}
 try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){VCACHE=null;if(UI.sub==='settings'&&!busy())render(true);};}catch(e){}
-function say(t,force){if(S.settings.voice===false&&!force)return;try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';var v=VCACHE||(VCACHE=pickVoice());if(v){u.voice=v;u.lang=v.lang;}var male=v&&MALE.test(v.name);u.pitch=male?0.95:0.75;u.rate=1.0;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function say(t,force){if(S.settings.voice===false&&!force)return;try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';var v=VCACHE||(VCACHE=pickVoice());if(v){u.voice=v;u.lang=v.lang;}var male=v&&MALE.test(v.name);u.pitch=male?0.95:0.75;u.rate=1.0;u.volume=1;mixAudio();speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 
 function wake(on){try{if(on&&navigator.wakeLock&&!G.wl){navigator.wakeLock.request('screen').then(function(l){G.wl=l;}).catch(function(){});}if(!on&&G.wl){G.wl.release();G.wl=null;}}catch(e){}}
